@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>साहित्य वसुधा — काव्य का उन्मुक्त क्षितिज</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fbf6ec;
+      --bg-card: #fffdf8;
+      --accent-gold: #b8892b;
+      --accent-soft: #f3e4bd;
+      --text-dark: #2c2015;
+      --text-muted: #5c4b3b;
+      --border-soft: #e6d5b3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Rozha One', serif;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(251, 246, 236, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 20px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2c2015, #b8892b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rozha One', serif;
+      font-size: 1.4rem;
+      border: 2px solid var(--accent-soft);
+    }
+
+    .brand-title {
+      font-size: 1.6rem;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.4px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-gold);
+      color: var(--text-dark);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #2c2015 0%, #4b3621 55%, #8a641d 100%);
+      color: #fffdf8;
+      border-radius: 18px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(44, 32, 21, 0.15);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(243, 228, 189, 0.18);
+      border: 1px solid var(--accent-soft);
+      color: var(--accent-soft);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-card h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #f8e5b6;
+    }
+
+    .hero-card p.tagline {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .hero-card p.editor {
+      font-size: 0.95rem;
+      color: #e6d5b3;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #e9d094;
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--text-dark);
+    }
+
+    .section-header span {
+      font-size: 0.9rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 6px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--text-dark);
+      color: var(--accent-soft);
+      border-color: var(--text-dark);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(44, 32, 21, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(44, 32, 21, 0.08);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--text-dark);
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .card-author {
+      font-size: 0.88rem;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .card-excerpt {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .read-more {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 2px;
+      font-family: inherit;
+    }
+
+    /* Form & About Box */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 28px;
+      color: var(--text-muted);
+    }
+
+    .submit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .form-control {
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-dark);
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-dark);
+      color: #e6d5b3;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--accent-soft);
+    }
+
+    /* Modal for Full Reading */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      max-width: 650px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 28px;
+      border: 2px solid var(--accent-gold);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-dark);
+    }
+
+    .modal-body {
+      white-space: pre-line;
+      margin-top: 16px;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-dark);
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 14px;
+        gap: 12px;
+      }
+      nav.open {
+        display: flex;
+      }
+      .hero-card h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo">सा</div>
+        <div>
+          <div class="brand-title">साहित्य वसुधा</div>
+          <div class="brand-sub">काव्य का उन्मुक्त क्षितिज</div>
+        </div>
+      </a>
+
+      <button class="menu-btn" onclick="toggleMenu()">☰ विषय</button>
+
+      <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">मुख्य पृष्ठ</a>
+        <a href="#rachna" onclick="closeMenu()">कविताएँ व ग़ज़ल</a>
+        <a href="#stories" onclick="closeMenu()">कहानियाँ व आलेख</a>
+        <a href="#submit" onclick="closeMenu()">रचना भेजें</a>
+        <a href="#about" onclick="closeMenu()">हमारे बारे में</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <div class="hero-card">
+      <div class="hero-tag">साहित्य • कला • संस्कृति</div>
+      <h1>साहित्य वसुधा</h1>
+      <p class="tagline">काव्य का उन्मुक्त क्षितिज</p>
+      <p class="editor">संपादक: शुभम चौधरी</p>
+      <a href="#rachna" class="btn-primary">रचनाएँ पढ़ें →</a>
+    </div>
+  </div>
+
+  <!-- Writings Section -->
+  <section id="rachna">
+    <div class="section-header">
+      <h2>प्रमुख रचनाएँ</h2>
+      <span>नवीनतम संकलन</span>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterCards('all', this)">सभी</button>
+      <button class="tab-btn" onclick="filterCards('kavita', this)">कविता</button>
+      <button class="tab-btn" onclick="filterCards('ghazal', this)">ग़ज़ल</button>
+      <button class="tab-btn" onclick="filterCards('kahani', this)">कहानी</button>
+      <button class="tab-btn" onclick="filterCards('aalekh', this)">आलेख</button>
+    </div>
+
+    <div class="grid" id="cardGrid">
+      <!-- Card 1 -->
+      <article class="card" data-category="kavita">
+        <div>
+          <span class="card-badge">कविता</span>
+          <h3>नव-प्रभात का आह्वान</h3>
+          <div class="card-author">— शुभम चौधरी</div>
+          <p class="card-excerpt">अंधियारे की चादर चीरकर,
+फिर एक नया सवेरा आया है।
+शब्दों के इस उन्मुक्त गगन में,
+उम्मीदों ने दीप जलाया है...</p>
+        </div>
+        <button class="read-more" onclick="openModal('नव-प्रभात का आह्वान', 'शुभम चौधरी', `अंधियारे की चादर चीरकर,\nफिर एक नया सवेरा आया है।\nशब्दों के इस उन्मुक्त गगन में,\nउम्मीदों ने दीप जलाया है।\n\nचलो लिखें एक नई कहानी,\nजो मिट्टी की ख़ुशबू गाए।\nभावों की इस पावन धरती पर,\nसंवेदना के फूल खिल जाएँ।`)">पूरी रचना पढ़ें →</button>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-category="ghazal">
+        <div>
+          <span class="card-badge">ग़ज़ल</span>
+          <h3>ख़ामोशी के दीप</h3>
+          <div class="card-author">— अतिथि रचनाकार</div>
+          <p class="card-excerpt">दिल की बात लबों पर लाना आसान नहीं होता,
+हर एक ख़्वाब का यूँ सच हो जाना आसान नहीं होता...</p>
+        </div>
+        <button class="read-more" onclick="openModal('ख़ामोशी के दीप', 'अतिथि रचनाकार', `दिल की बात लबों पर लाना आसान नहीं होता,\nहर एक ख़्वाब का यूँ सच हो जाना आसान नहीं होता।\n\nतन्हाइयों के सफ़र में हमसफ़र बनते हैं जो अशआर,\nउन्हें काग़ज़ पर सजाना आसान नहीं होता।`)">पूरी रचना पढ़ें →</button>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-category="kahani" id="stories">
+        <div>
+          <span class="card-badge">लघुकथा</span>
+          <h3>आख़िरी चिट्ठी</h3>
+          <div class="card-author">— साहित्य वसुधा संकलन</div>
+          <p class="card-excerpt">गाँव के पुराने पीपल के नीचे बैठा डाकिया आज भी उस एक चिट्ठी का इंतज़ार कर रहा था, जो बरसों पहले लिखी गई थी...</p>
+        </div>
+        <button class="read-more" onclick="openModal('आख़िरी चिट्ठी', 'साहित्य वसुधा संकलन', `गाँव के पुराने पीपल के नीचे बैठा डाकिया आज भी उस एक चिट्ठी का इंतज़ार कर रहा था, जो बरसों पहले लिखी गई थी।\n\nसमय बदल गया, पक्के मकान बन गए, मोबाइल की घंटियाँ बजने लगीं, पर काग़ज़ पर लिखी हुई संवेदनाओं की स्याही कभी नहीं सूखी।`)">पूरी कहानी पढ़ें →</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Submit Section -->
+  <section id="submit">
+    <div class="section-header">
+      <h2>अपनी रचना भेजें</h2>
+      <span>लेखक मंच</span>
+    </div>
+
+    <div class="about-box">
+      <p style="margin-bottom: 18px;">
+        अपनी मौलिक कविता, ग़ज़ल, लघुकथा या आलेख <strong>साहित्य वसुधा</strong> पर प्रकाशित करवाने के लिए नीचे दिया गया फ़ॉर्म भरें।
+      </p>
+
+      <form id="submitForm" class="submit-form" onsubmit="handleFormSubmit(event)">
+        <div class="form-row">
+          <input type="text" id="authorName" class="form-control" placeholder="आपका पूरा नाम *" required>
+          <input type="email" id="authorEmail" class="form-control" placeholder="ईमेल या संपर्क *" required>
+        </div>
+
+        <div class="form-row">
+          <select id="workCategory" class="form-control" required>
+            <option value="kav

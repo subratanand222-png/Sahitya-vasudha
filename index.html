@@ -332,14 +332,23 @@
     }
 
     .form-control {
-      padding: 12px;
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text-dark);
-    }
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 1rem;
+  background-color: #ffffff;
+  color: #2c2015;
+  min-height: 46px;
+}
+
+select.form-control {
+  background-color: #ffffff;
+  color: #2c2015;
+  appearance: auto;
+  -webkit-appearance: menulist;
+}
 
     .form-control:focus {
       outline: 2px solid var(--accent-gold);
